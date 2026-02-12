@@ -1,4 +1,83 @@
 import { useState } from "react";
+import api from "../../../api/axios";
+
+function AssignmentForm() {
+  const [githubLink, setGithubLink] = useState("");
+  const [socialLink, setSocialLink] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+      await api.post("/submissions", {
+        courseId: "e2552f0a-d5b1-4b81-9138-fbfd36f37e45", // Frontend ID
+        week_number: 3,
+        github_link: githubLink,
+        social_link: socialLink,
+      });
+
+      setMessage("Submission successful 🎉");
+      setGithubLink("");
+      setSocialLink("");
+
+    } catch (err) {
+      setMessage(
+        err?.response?.data?.message || "Submission failed"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+
+      <div>
+        <label className="block font-semibold mb-2">
+          GitHub Repository Link
+        </label>
+        <input
+          type="url"
+          required
+          value={githubLink}
+          onChange={(e) => setGithubLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <div>
+        <label className="block font-semibold mb-2">
+          Social Media Post Link
+        </label>
+        <input
+          type="url"
+          required
+          value={socialLink}
+          onChange={(e) => setSocialLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full bg-[#B11226] text-white py-4 rounded-xl font-semibold"
+      >
+        {loading ? "Submitting..." : "Submit Assignment"}
+      </button>
+
+      {message && (
+        <p className="text-center mt-4 font-medium text-[#0A1F44]">
+          {message}
+        </p>
+      )}
+    </form>
+  );
+}
 
 export default function Weekthree() {
   const [currentTopic, setCurrentTopic] = useState(0);
@@ -6,7 +85,8 @@ export default function Weekthree() {
   return (
     <section className="bg-[#FAF7F2] min-h-screen py-20">
      <div className="max-w-5xl mx-auto px-6 md:px-8">
-
+{currentTopic !== 5 && (
+  <>
   {/* HEADER */}
   <div className="mb-20 text-center">
 
@@ -65,7 +145,10 @@ export default function Weekthree() {
       </li>
     ))}
   </ul>
-</div>
+  </div>  {/* ✅ THIS WAS MISSING */}
+  </>
+)}
+
 
 {currentTopic === 0 && (
   <>
@@ -793,6 +876,95 @@ export default function Weekthree() {
   </>
 )}
 
+{currentTopic === 5 && (
+  <>
+    <div className="mb-24 max-w-4xl mx-auto space-y-12">
+
+      {/* HEADER */}
+      <div className="text-center space-y-3">
+        <h2 className="text-3xl font-extrabold text-[#0A1F44]">
+          Week 3 Assignment
+        </h2>
+        <p className="text-gray-600 text-lg">
+          Build layouts that adapt. Design for every screen.
+        </p>
+      </div>
+
+      {/* INTRO CARD */}
+      <div className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-3xl p-8 shadow-sm">
+        <h3 className="text-lg font-semibold text-red-600 mb-4 uppercase tracking-wide">
+          The Power of Layout
+        </h3>
+        <p className="text-gray-700 leading-relaxed">
+          Great design is not just how something looks — it is how it behaves.
+          This week, you will move beyond styling and focus on structure,
+          alignment, and responsiveness. Your goal is to create layouts that
+          adjust beautifully across mobile, tablet, and desktop devices.
+        </p>
+      </div>
+
+      {/* TASK SECTION */}
+      <div className="border-l-4 border-red-600 pl-6 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Your Mission
+        </h3>
+
+        <ul className="grid sm:grid-cols-2 gap-4 text-gray-700">
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Build a multi-section webpage layout
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Use Flexbox for alignment and spacing
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Use CSS Grid for structured sections
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Implement mobile-first responsive design
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Add media queries for screen adaptability
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Ensure layout consistency across devices
+          </li>
+        </ul>
+      </div>
+
+      {/* REQUIREMENTS */}
+      <div className="bg-[#0A1F44]/5 rounded-3xl p-8 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Technical Requirements
+        </h3>
+
+        <ul className="space-y-3 text-gray-700">
+          <li>• Use Flexbox properties (justify-content, align-items, etc.)</li>
+          <li>• Use CSS Grid for at least one major section</li>
+          <li>• Implement at least two media query breakpoints</li>
+          <li>• Follow mobile-first development approach</li>
+          <li>• Maintain clean and organized CSS structure</li>
+        </ul>
+      </div>
+
+      {/* SUBMISSION NOTE */}
+      <div className="text-center bg-red-50 border border-red-100 rounded-2xl p-6">
+        <p className="text-gray-800 font-medium">
+          Push your responsive layout project to GitHub and share a short
+          reflection explaining how responsive design changed your thinking
+          about building websites.
+        </p>
+        <p className="text-sm text-gray-600 mt-2">
+          Submit both links below to complete your assignment.
+        </p>
+      </div>
+
+      <AssignmentForm />
+
+    </div>
+  </>
+)}
+
+
  <div className="mt-16 flex justify-between">
   
   {/* PREVIOUS */}
@@ -806,7 +978,7 @@ export default function Weekthree() {
   )}
 
   {/* NEXT */}
-  {currentTopic < 4 && (
+  {currentTopic < 5 && (
     <button
       onClick={() => setCurrentTopic(currentTopic + 1)}
       className="px-8 py-3 rounded-xl bg-[#B11226] text-white font-semibold hover:opacity-90"

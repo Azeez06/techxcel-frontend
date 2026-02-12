@@ -1,12 +1,90 @@
 import { useState } from "react";
+import api from "../../../api/axios";
+function AssignmentForm() {
+  const [githubLink, setGithubLink] = useState("");
+  const [socialLink, setSocialLink] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+      await api.post("/submissions", {
+        courseId: "e2552f0a-d5b1-4b81-9138-fbfd36f37e45", // Frontend ID
+        week_number: 7,
+        github_link: githubLink,
+        social_link: socialLink,
+      });
+
+      setMessage("Submission successful 🎉");
+      setGithubLink("");
+      setSocialLink("");
+
+    } catch (err) {
+      setMessage(
+        err?.response?.data?.message || "Submission failed"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+
+      <div>
+        <label className="block font-semibold mb-2">
+          GitHub Repository Link
+        </label>
+        <input
+          type="url"
+          required
+          value={githubLink}
+          onChange={(e) => setGithubLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <div>
+        <label className="block font-semibold mb-2">
+          Social Media Post Link
+        </label>
+        <input
+          type="url"
+          required
+          value={socialLink}
+          onChange={(e) => setSocialLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full bg-[#B11226] text-white py-4 rounded-xl font-semibold"
+      >
+        {loading ? "Submitting..." : "Submit Assignment"}
+      </button>
+
+      {message && (
+        <p className="text-center mt-4 font-medium text-[#0A1F44]">
+          {message}
+        </p>
+      )}
+    </form>
+  );
+}
 export default function Weekseven() {
    const [currentTopic, setCurrentTopic] = useState(0);
 
   return (
     <section className="bg-[#FAF7F2] min-h-screen py-20">
       <div className="max-w-5xl mx-auto px-8">
-
+{currentTopic !== 5 && (
+  <>
      {/* HEADER */}
 <div className="mb-16">
   <span className="text-sm font-bold uppercase tracking-wide text-red-600">
@@ -94,7 +172,10 @@ export default function Weekseven() {
     <li>— Split logic into separate module files</li>
     <li>— Follow clean code principles for readability</li>
   </ul>
-</div>
+
+   </div>  {/* ✅ THIS WAS MISSING */}
+  </>
+)}
 
 {currentTopic === 0 && (
   <>
@@ -1161,7 +1242,93 @@ console.log(greet("Azeez"));
     </div>
   </>
 )}
+{currentTopic === 5 && (
+  <>
+    <div className="mb-24 max-w-4xl mx-auto space-y-12">
 
+      {/* HEADER */}
+      <div className="text-center space-y-3">
+        <h2 className="text-3xl font-extrabold text-[#0A1F44]">
+          Week 7 Assignment
+        </h2>
+        <p className="text-gray-600 text-lg">
+          Write smarter. Code cleaner. Think modular.
+        </p>
+      </div>
+
+      {/* INTRO CARD */}
+      <div className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-3xl p-8 shadow-sm">
+        <h3 className="text-lg font-semibold text-red-600 mb-4 uppercase tracking-wide">
+          Modern JavaScript in Action
+        </h3>
+        <p className="text-gray-700 leading-relaxed">
+          This week is about writing JavaScript the way professionals do.
+          You will refactor your thinking using ES6+ features — making your
+          code shorter, clearer, and easier to maintain. Clean structure,
+          modular thinking, and efficient data handling are the focus.
+        </p>
+      </div>
+
+      {/* TASK SECTION */}
+      <div className="border-l-4 border-red-600 pl-6 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Your Mission
+        </h3>
+
+        <ul className="grid sm:grid-cols-2 gap-4 text-gray-700">
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Build a Modern Task Manager application
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Use arrow functions throughout your logic
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Manage tasks using map, filter, and reduce
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Apply destructuring and spread operators
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Split logic into separate ES6 module files
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Maintain clean and readable code structure
+          </li>
+        </ul>
+      </div>
+
+      {/* REQUIREMENTS */}
+      <div className="bg-[#0A1F44]/5 rounded-3xl p-8 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Technical Requirements
+        </h3>
+
+        <ul className="space-y-3 text-gray-700">
+          <li>• Use ES6 module syntax (import / export)</li>
+          <li>• Avoid traditional function syntax where possible</li>
+          <li>• Keep logic separated from UI manipulation</li>
+          <li>• Follow consistent naming conventions</li>
+          <li>• Ensure your application runs without console errors</li>
+        </ul>
+      </div>
+
+      {/* SUBMISSION NOTE */}
+      <div className="text-center bg-red-50 border border-red-100 rounded-2xl p-6">
+        <p className="text-gray-800 font-medium">
+          Push your Modern JavaScript Task Manager to GitHub and publish a
+          short reflection explaining how ES6+ features improved your coding
+          style and efficiency.
+        </p>
+        <p className="text-sm text-gray-600 mt-2">
+          Submit both links below to complete your assignment.
+        </p>
+      </div>
+
+      <AssignmentForm />
+
+    </div>
+  </>
+)}
 
  <div className="mt-16 flex justify-between">
   
@@ -1176,7 +1343,7 @@ console.log(greet("Azeez"));
   )}
 
   {/* NEXT */}
-  {currentTopic < 4 && (
+  {currentTopic < 5 && (
     <button
       onClick={() => setCurrentTopic(currentTopic + 1)}
       className="px-8 py-3 rounded-xl bg-[#B11226] text-white font-semibold hover:opacity-90"

@@ -1,4 +1,82 @@
 import { useState } from "react";
+import api from "../../../api/axios";
+function AssignmentForm() {
+  const [githubLink, setGithubLink] = useState("");
+  const [socialLink, setSocialLink] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+      await api.post("/submissions", {
+        courseId: "e2552f0a-d5b1-4b81-9138-fbfd36f37e45", // Frontend ID
+        week_number: 6,
+        github_link: githubLink,
+        social_link: socialLink,
+      });
+
+      setMessage("Submission successful 🎉");
+      setGithubLink("");
+      setSocialLink("");
+
+    } catch (err) {
+      setMessage(
+        err?.response?.data?.message || "Submission failed"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+
+      <div>
+        <label className="block font-semibold mb-2">
+          GitHub Repository Link
+        </label>
+        <input
+          type="url"
+          required
+          value={githubLink}
+          onChange={(e) => setGithubLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <div>
+        <label className="block font-semibold mb-2">
+          Social Media Post Link
+        </label>
+        <input
+          type="url"
+          required
+          value={socialLink}
+          onChange={(e) => setSocialLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full bg-[#B11226] text-white py-4 rounded-xl font-semibold"
+      >
+        {loading ? "Submitting..." : "Submit Assignment"}
+      </button>
+
+      {message && (
+        <p className="text-center mt-4 font-medium text-[#0A1F44]">
+          {message}
+        </p>
+      )}
+    </form>
+  );
+}
 
 export default function Weeksix() {
    const [currentTopic, setCurrentTopic] = useState(0);
@@ -6,7 +84,8 @@ export default function Weeksix() {
   return (
     <section className="bg-[#FAF7F2] min-h-screen py-20">
       <div className="max-w-5xl mx-auto px-8">
-
+{currentTopic !== 5 && (
+  <>
        {/* HEADER */}
 <div className="mb-16">
   <span className="text-sm font-bold uppercase tracking-wide text-red-600">
@@ -39,6 +118,8 @@ export default function Weeksix() {
     <li>— Building simple interactive features using JavaScript logic</li>
   </ul>
 </div>
+</>
+)}
 
 {currentTopic === 0 && (
   <>
@@ -1147,7 +1228,32 @@ form.addEventListener("submit", (e) => {
     </div>
   </>
 )}
+{currentTopic === 5 && (
+  <>
+    <div className="mb-20 max-w-4xl mx-auto">
 
+  <h2 className="text-2xl font-bold text-[#0A1F44] mb-6">
+    Week 6 Assignment
+  </h2>
+
+  <p className="text-gray-700 mb-6 leading-relaxed">
+    This assignment is designed to test your understanding of how the web works
+    and your ability to structure clean, meaningful HTML. You are expected to
+    apply semantic elements, proper heading hierarchy, and accessibility best
+    practices in building a well-organized webpage.
+  </p>
+
+  <p className="text-gray-700 mb-10 leading-relaxed">
+    After completing your project, push your code to GitHub and submit the
+    repository link below. In addition, publish a short social media post
+    explaining what you learned this week and share the link to that post
+    as part of your submission.
+  </p>
+
+  <AssignmentForm />
+</div>
+  </>
+)}
  <div className="mt-16 flex justify-between">
   
   {/* PREVIOUS */}
@@ -1161,7 +1267,7 @@ form.addEventListener("submit", (e) => {
   )}
 
   {/* NEXT */}
-  {currentTopic < 4 && (
+  {currentTopic < 5 && (
     <button
       onClick={() => setCurrentTopic(currentTopic + 1)}
       className="px-8 py-3 rounded-xl bg-[#B11226] text-white font-semibold hover:opacity-90"

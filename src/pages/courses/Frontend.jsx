@@ -1,43 +1,46 @@
 import Footer from "../../components/common/Footer";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axios";
-import { payWithPaystack } from "../../utils/paystack";
 
 export default function Frontend() {
   const navigate = useNavigate();
-  const handleEnroll = () => {
-  const user = JSON.parse(localStorage.getItem("user"));
+  const handleEnroll = async () => {
+  const token = localStorage.getItem("token");
 
-  if (!user) {
+  if (!token) {
     navigate("/auth?course=frontend");
     return;
   }
 
-  const reference = `TX-${Date.now()}`;
+  try {
+    const courseId = "e2552f0a-d5b1-4b81-9138-fbfd36f37e45";
 
-  payWithPaystack({
-    email: user.email,
-    amount: 3000, // ₦3,000
-    reference,
-    onSuccess: async (ref) => {
-      try {
-        await api.post("/payment/verify", {
-          reference: ref,
-          courseId: "6973ee20f7e528ecb82edd7a", // FRONTEND COURSE ID
-        });
+    // STEP 1: Apply first
+    await api.post(`/courses/${courseId}/apply`);
 
-        navigate("/dashboard");
-      } catch (err) {
-        alert("Payment verification failed");
-        console.error(err);
-      }
-    },
-    onClose: () => {
-      alert("Payment cancelled");
-    },
-  });
+    // STEP 2: Initialize payment
+    const res = await api.post("/payments/initialize", {
+      courseId,
+    });
+
+    window.location.href = res.data.payment_url;
+
+  } catch (err) {
+  const message = err?.response?.data?.message;
+
+  if (
+    message?.toLowerCase().includes("already")
+  ) {
+    // ✅ If already enrolled or applied
+    navigate("/dashboard");
+    return;
+  }
+
+  alert(message || "Something went wrong");
+}
 };
 
+  
   return (
     <main className="bg-[#FFF8EE]">
 

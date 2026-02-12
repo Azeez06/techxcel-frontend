@@ -4,17 +4,18 @@ import Home from "./pages/Home";
 import Website from "./pages/Website";
 import InternshipHub from "./pages/InternshipHub";
 import Auth from "./pages/Auth";
-
+import PaymentSuccess from "./pages/PaymentSuccess";
 import Frontend from "./pages/courses/Frontend";
 import Backend from "./pages/courses/Backend";
 import Fullstack from "./pages/courses/Fullstack";
-
 import AIIntegration from "./pages/AIIntegration";
 import PublicPlatforms from "./pages/PublicPlatforms";
-
 import DashboardLayout from "./dashboard/DashboardLayout";
 import DashboardHome from "./dashboard/DashboardHome";
 import SideBar from "./dashboard/SideBar";
+import Submission from "./dashboard/Submission"
+import Class from "./dashboard/Class"
+import Community from "./dashboard/Community"
 import TopBar from "./dashboard/TopBar";
 import FrontendModule from "./dashboard/courses/frontend/FrontendModule";
 import BackendModule from "./dashboard/courses/backend/BackendModule";
@@ -61,7 +62,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/newsletter" element={<Newsletter />} />
         <Route path="/newsletter-modal" element={<NewsletterModal />} />
-
+<Route path="/payment-success" element = {<PaymentSuccess />}/>
         <Route path="/courses/frontend" element={<Frontend />} />
         <Route path="/courses/backend" element={<Backend />} />
         <Route path="/courses/fullstack" element={<Fullstack />} />
@@ -86,6 +87,10 @@ function App() {
   {/* Default dashboard (optional) */}
   <Route index element={<DashboardHome />} />
         <Route path ="sidebar" element={<SideBar />} />
+        <Route path = "class" element = {<Class/>}/>
+        <Route path ="submission" element = {<Submission/>}/>
+        <Route path="community" element = {<Community/>}/>  
+    
         <Route path ="topbar" element={<TopBar />} />
         <Route path ="courses/frontend" element={<FrontendModule />} />
         <Route path ="courses/backend" element={<BackendModule />} />

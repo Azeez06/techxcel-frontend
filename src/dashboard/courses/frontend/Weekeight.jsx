@@ -1,12 +1,88 @@
 import { useState } from "react";
 
+import api from "../../../api/axios";
+function AssignmentForm() {
+  const [githubLink, setGithubLink] = useState("");
+  const [socialLink, setSocialLink] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+    try {
+      await api.post("/submissions", {
+        courseId: "e2552f0a-d5b1-4b81-9138-fbfd36f37e45", // Frontend ID
+        week_number: 1,
+        github_link: githubLink,
+        social_link: socialLink,
+      });
+
+      setMessage("Submission successful 🎉");
+      setGithubLink("");
+      setSocialLink("");
+
+    } catch (err) {
+      setMessage(
+        err?.response?.data?.message || "Submission failed"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+
+      <div>
+        <label className="block font-semibold mb-2">
+          GitHub Repository Link
+        </label>
+        <input
+          type="url"
+          required
+          value={githubLink}
+          onChange={(e) => setGithubLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <div>
+        <label className="block font-semibold mb-2">
+          Social Media Post Link
+        </label>
+        <input
+          type="url"
+          required
+          value={socialLink}
+          onChange={(e) => setSocialLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full bg-[#B11226] text-white py-4 rounded-xl font-semibold"
+      >
+        {loading ? "Submitting..." : "Submit Assignment"}
+      </button>
+
+      {message && (
+        <p className="text-center mt-4 font-medium text-[#0A1F44]">
+          {message}
+        </p>
+      )}
+    </form>
+  );
+}
 export default function Weekeight() {
    const [currentTopic, setCurrentTopic] = useState(0);
 
   return (
     <section className="bg-[#FAF7F2] min-h-screen py-20">
       <div className="max-w-5xl mx-auto px-8">
-
+{currentTopic !== 4 && (
+  <>
        {/* HEADER */}
 <div className="mb-16">
   <span className="text-sm font-bold uppercase tracking-wide text-red-600">
@@ -40,6 +116,8 @@ export default function Weekeight() {
     <li>— Structuring a simple React app with clean and maintainable code</li>
   </ul>
 </div>
+</>
+)}
 {currentTopic === 0 && (
   <>
     {/* SECTION: UNDERSTANDING JSX */}
@@ -834,6 +912,93 @@ function App() {
         </div>
 
       </div>
+    </div>
+  </>
+)}{currentTopic === 4 && (
+  <>
+    <div className="mb-24 max-w-4xl mx-auto space-y-12">
+
+      {/* HEADER */}
+      <div className="text-center space-y-3">
+        <h2 className="text-3xl font-extrabold text-[#0A1F44]">
+          Week 8 Assignment
+        </h2>
+        <p className="text-gray-600 text-lg">
+          Think in components. Build with React.
+        </p>
+      </div>
+
+      {/* INTRO CARD */}
+      <div className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-3xl p-8 shadow-sm">
+        <h3 className="text-lg font-semibold text-red-600 mb-4 uppercase tracking-wide">
+          The Component Mindset
+        </h3>
+        <p className="text-gray-700 leading-relaxed">
+          React changes how you think about building interfaces.
+          Instead of writing one large file, you break your UI into reusable,
+          independent components. This week, your goal is to structure,
+          organize, and build a simple React application using clean and
+          modern React fundamentals.
+        </p>
+      </div>
+
+      {/* TASK SECTION */}
+      <div className="border-l-4 border-red-600 pl-6 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Your Mission
+        </h3>
+
+        <ul className="grid sm:grid-cols-2 gap-4 text-gray-700">
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Create a new React application using Vite or Create React App
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Build at least three reusable functional components
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Pass data between components using props
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Use JSX correctly to structure UI
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Maintain clean component hierarchy
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Organize files into logical folders
+          </li>
+        </ul>
+      </div>
+
+      {/* REQUIREMENTS */}
+      <div className="bg-[#0A1F44]/5 rounded-3xl p-8 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Technical Requirements
+        </h3>
+
+        <ul className="space-y-3 text-gray-700">
+          <li>• Use only functional components (no class components)</li>
+          <li>• Keep components small and reusable</li>
+          <li>• Avoid unnecessary repetition in JSX</li>
+          <li>• Maintain clean folder structure</li>
+          <li>• Ensure the application runs without console errors</li>
+        </ul>
+      </div>
+
+      {/* SUBMISSION NOTE */}
+      <div className="text-center bg-red-50 border border-red-100 rounded-2xl p-6">
+        <p className="text-gray-800 font-medium">
+          Push your React project to GitHub and publish a short reflection
+          explaining how thinking in components changed your approach to
+          building user interfaces.
+        </p>
+        <p className="text-sm text-gray-600 mt-2">
+          Submit both links below to complete your assignment.
+        </p>
+      </div>
+
+      <AssignmentForm />
+
     </div>
   </>
 )}

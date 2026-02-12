@@ -38,7 +38,12 @@ export default function Auth() {
         localStorage.setItem("user", JSON.stringify(res.data.user)); // optional
         goToCourse();
       } else {
-        const res = await api.post("/auth/register", { name, email, password });
+       const res = await api.post("/auth/register", {
+  full_name: name,
+  email,
+  password
+});
+
         // After register, you can auto-login OR just switch to login:
         setIsLogin(true);
         setError("Account created. Please log in.");

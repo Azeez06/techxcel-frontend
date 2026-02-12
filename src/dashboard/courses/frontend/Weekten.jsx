@@ -1,5 +1,82 @@
 import { useState } from "react";
 
+import api from "../../../api/axios";
+function AssignmentForm() {
+  const [githubLink, setGithubLink] = useState("");
+  const [socialLink, setSocialLink] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+    try {
+      await api.post("/submissions", {
+        courseId: "e2552f0a-d5b1-4b81-9138-fbfd36f37e45", // Frontend ID
+        week_number: 10,
+        github_link: githubLink,
+        social_link: socialLink,
+      });
+
+      setMessage("Submission successful 🎉");
+      setGithubLink("");
+      setSocialLink("");
+
+    } catch (err) {
+      setMessage(
+        err?.response?.data?.message || "Submission failed"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+
+      <div>
+        <label className="block font-semibold mb-2">
+          GitHub Repository Link
+        </label>
+        <input
+          type="url"
+          required
+          value={githubLink}
+          onChange={(e) => setGithubLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <div>
+        <label className="block font-semibold mb-2">
+          Social Media Post Link
+        </label>
+        <input
+          type="url"
+          required
+          value={socialLink}
+          onChange={(e) => setSocialLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full bg-[#B11226] text-white py-4 rounded-xl font-semibold"
+      >
+        {loading ? "Submitting..." : "Submit Assignment"}
+      </button>
+
+      {message && (
+        <p className="text-center mt-4 font-medium text-[#0A1F44]">
+          {message}
+        </p>
+      )}
+    </form>
+  );
+}
+
+
 export default function Weekten() {
    const [currentTopic, setCurrentTopic] = useState(0);
 
@@ -924,6 +1001,94 @@ const Card = ({ title, description }) => (
         </div>
 
       </div>
+    </div>
+  </>
+)}
+{currentTopic === 14 && (
+  <>
+    <div className="mb-24 max-w-4xl mx-auto space-y-12">
+
+      {/* HEADER */}
+      <div className="text-center space-y-3">
+        <h2 className="text-3xl font-extrabold text-[#0A1F44]">
+          Week 10 Assignment
+        </h2>
+        <p className="text-gray-600 text-lg">
+          Design fast. Build consistently. Think in systems.
+        </p>
+      </div>
+
+      {/* INTRO CARD */}
+      <div className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-3xl p-8 shadow-sm">
+        <h3 className="text-lg font-semibold text-red-600 mb-4 uppercase tracking-wide">
+          Utility-First UI Engineering
+        </h3>
+        <p className="text-gray-700 leading-relaxed">
+          This week is about building polished interfaces efficiently.
+          Instead of writing traditional CSS, you will use Tailwind’s
+          utility-first approach to design modern, scalable UI systems.
+          Your goal is to create a clean, responsive interface using
+          reusable patterns and professional design structure.
+        </p>
+      </div>
+
+      {/* TASK SECTION */}
+      <div className="border-l-4 border-red-600 pl-6 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Your Mission
+        </h3>
+
+        <ul className="grid sm:grid-cols-2 gap-4 text-gray-700">
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Build a responsive multi-section landing page
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Use Tailwind utility classes for all styling
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Create reusable UI components (cards, buttons, forms)
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Implement layout patterns using Flexbox and Grid
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Maintain spacing, alignment, and visual hierarchy
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Ensure full responsiveness across devices
+          </li>
+        </ul>
+      </div>
+
+      {/* REQUIREMENTS */}
+      <div className="bg-[#0A1F44]/5 rounded-3xl p-8 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Technical Requirements
+        </h3>
+
+        <ul className="space-y-3 text-gray-700">
+          <li>• Use Tailwind CSS only (no external CSS files)</li>
+          <li>• Apply responsive breakpoints properly</li>
+          <li>• Maintain consistent spacing scale</li>
+          <li>• Reuse UI components instead of repeating markup</li>
+          <li>• Ensure clean and readable class organization</li>
+        </ul>
+      </div>
+
+      {/* SUBMISSION NOTE */}
+      <div className="text-center bg-red-50 border border-red-100 rounded-2xl p-6">
+        <p className="text-gray-800 font-medium">
+          Push your Tailwind UI project to GitHub and publish a short
+          reflection explaining how utility-first styling changed your
+          workflow compared to traditional CSS.
+        </p>
+        <p className="text-sm text-gray-600 mt-2">
+          Submit both links below to complete your assignment.
+        </p>
+      </div>
+
+      <AssignmentForm />
+
     </div>
   </>
 )}

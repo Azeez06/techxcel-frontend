@@ -1,4 +1,83 @@
 import { useState } from "react";
+import api from "../../../api/axios";
+
+function AssignmentForm() {
+  const [githubLink, setGithubLink] = useState("");
+  const [socialLink, setSocialLink] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+      await api.post("/submissions", {
+        courseId: "e2552f0a-d5b1-4b81-9138-fbfd36f37e45", // Frontend ID
+        week_number: 2,
+        github_link: githubLink,
+        social_link: socialLink,
+      });
+
+      setMessage("Submission successful 🎉");
+      setGithubLink("");
+      setSocialLink("");
+
+    } catch (err) {
+      setMessage(
+        err?.response?.data?.message || "Submission failed"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+
+      <div>
+        <label className="block font-semibold mb-2">
+          GitHub Repository Link
+        </label>
+        <input
+          type="url"
+          required
+          value={githubLink}
+          onChange={(e) => setGithubLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <div>
+        <label className="block font-semibold mb-2">
+          Social Media Post Link
+        </label>
+        <input
+          type="url"
+          required
+          value={socialLink}
+          onChange={(e) => setSocialLink(e.target.value)}
+          className="w-full border px-4 py-3 rounded-xl"
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full bg-[#B11226] text-white py-4 rounded-xl font-semibold"
+      >
+        {loading ? "Submitting..." : "Submit Assignment"}
+      </button>
+
+      {message && (
+        <p className="text-center mt-4 font-medium text-[#0A1F44]">
+          {message}
+        </p>
+      )}
+    </form>
+  );
+}
 
 export default function Weektwo() {
   const [currentTopic, setCurrentTopic] = useState(0);
@@ -6,7 +85,8 @@ export default function Weektwo() {
   return (
     <section className="bg-[#FAF7F2] min-h-screen py-20">
      <div className="max-w-5xl mx-auto px-6 md:px-8">
-
+{currentTopic !== 5 && (
+  <>
   {/* HEADER */}
   <div className="mb-20 text-center">
 
@@ -66,7 +146,9 @@ export default function Weektwo() {
     ))}
   </ul>
 
-</div>
+    </div>  {/* ✅ THIS WAS MISSING */}
+  </>
+)}
 
         {currentTopic === 0 && (
   <>
@@ -758,6 +840,92 @@ export default function Weektwo() {
   </>
 )}
 
+{currentTopic === 5 && (
+  <>
+    <div className="mb-24 max-w-4xl mx-auto space-y-12">
+
+      {/* HEADER */}
+      <div className="text-center space-y-3">
+        <h2 className="text-3xl font-extrabold text-[#0A1F44]">
+          Week 2 Assignment
+        </h2>
+        <p className="text-gray-600 text-lg">
+          Transform structure into style. Bring your HTML to life with CSS.
+        </p>
+      </div>
+
+      {/* INTRO CARD */}
+      <div className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-3xl p-8 shadow-sm">
+        <h3 className="text-lg font-semibold text-red-600 mb-4 uppercase tracking-wide">
+          The Art of Presentation
+        </h3>
+        <p className="text-gray-700 leading-relaxed">
+          Structure gives meaning. Style gives life.  
+          This week, you will take the HTML foundation you built and enhance it
+          using CSS. Your goal is not decoration — it is clarity, balance, and
+          visual hierarchy.
+        </p>
+      </div>
+
+      {/* TASK SECTION */}
+      <div className="border-l-4 border-red-600 pl-6 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Your Mission
+        </h3>
+
+        <ul className="grid sm:grid-cols-2 gap-4 text-gray-700">
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Enhance your Week 1 HTML project
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Use an external CSS file
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Apply typography & color styling
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Demonstrate box model usage
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Improve layout & spacing
+          </li>
+          <li className="bg-white border border-gray-200 rounded-xl p-4">
+            Maintain clean visual balance
+          </li>
+        </ul>
+      </div>
+
+      {/* REQUIREMENTS */}
+      <div className="bg-[#0A1F44]/5 rounded-3xl p-8 space-y-6">
+        <h3 className="text-xl font-bold text-[#0A1F44]">
+          Technical Requirements
+        </h3>
+
+        <ul className="space-y-3 text-gray-700">
+          <li>• Proper CSS selectors (class, element, id)</li>
+          <li>• Clear margin, padding & border usage</li>
+          <li>• Consistent font sizing & spacing</li>
+          <li>• No inline styling (external stylesheet only)</li>
+        </ul>
+      </div>
+
+      {/* SUBMISSION NOTE */}
+      <div className="text-center bg-red-50 border border-red-100 rounded-2xl p-6">
+        <p className="text-gray-800 font-medium">
+          Push your project to GitHub and publish a short reflection post
+          explaining what you learned about CSS this week.
+        </p>
+        <p className="text-sm text-gray-600 mt-2">
+          Submit both links below to complete your assignment.
+        </p>
+      </div>
+
+      <AssignmentForm />
+
+    </div>
+  </>
+)}
+
 <div className="mt-16 flex justify-between">
   
   {/* PREVIOUS */}
@@ -771,7 +939,7 @@ export default function Weektwo() {
   )}
 
   {/* NEXT */}
-  {currentTopic < 4 && (
+  {currentTopic < 5 && (
     <button
       onClick={() => setCurrentTopic(currentTopic + 1)}
       className="px-8 py-3 rounded-xl bg-[#B11226] text-white font-semibold hover:opacity-90"
